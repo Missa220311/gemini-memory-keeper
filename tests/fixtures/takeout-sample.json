@@ -1,0 +1,37 @@
+[
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted 帮我写一个 React & TypeScript 的按钮组件",
+    "time": "2026-10-12T09:15:00.000Z",
+    "safeHtmlItem": [
+      {
+        "html": "<p>好的，下面是一个带类型约束的按钮组件示例：</p><p>const Button = () =&gt; &lt;button&gt;点击&lt;/button&gt;;</p>"
+      }
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "Prompted How do I use PowerShell&#39;s Invoke-RestMethod?",
+    "time": "2026-10-13T14:20:00.000Z",
+    "safeHtmlItem": [
+      {
+        "html": "<p>You can pass headers &amp; body like this:<br>Invoke-RestMethod -Uri $url</p>"
+      }
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "已提问：把今天的会议纪要整理成待办清单",
+    "time": "2026-10-14T18:00:00.000Z",
+    "safeHtmlItem": [
+      {
+        "html": "<ul><li>完成接口联调</li><li>周五前提交测试报告</li></ul>"
+      }
+    ]
+  },
+  {
+    "header": "Gemini Apps",
+    "title": "Used an Assistant feature",
+    "time": "2026-10-15T08:00:00.000Z"
+  }
+]

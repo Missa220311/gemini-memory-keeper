@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 记忆保管箱</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 310px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    button.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      text-align: center;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    .status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
+      color: #059669;
+    }
+    .status.error {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">🧠 Gemini 记忆保管箱</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-val" id="statSummaries">0</div>
+      <div class="stat-label">摘要数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statHistory">0</div>
+      <div class="stat-label">历史数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="statChars">0</div>
+      <div class="stat-label">提示词字数</div>
+    </div>
+  </div>
+
+  <label class="toggle-row">
+    <span>新对话自动填入记忆（不自动发送）</span>
+    <input type="checkbox" id="toggleAutoInject" />
+  </label>
+
+  <div class="actions">
+    <button id="btnCopyPrompt">📋 复制记忆提示词（手机用）</button>
+    <button id="btnCopySavedInfo">📝 复制为「保存的信息」格式</button>
+    <button id="btnExportMd">💾 导出 memory.md（给 Antigravity/CLI）</button>
+    <button id="btnOpenOptions" class="primary">打开记忆管理</button>
+  </div>
+
+  <div class="status" id="statusMsg"></div>
+
+  <script src="lib/memory-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

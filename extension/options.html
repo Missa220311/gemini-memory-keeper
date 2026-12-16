@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 记忆保管箱 - 记忆管理</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>🧠 Gemini 记忆保管箱</h1>
+        <p class="subtitle">所有数据仅保存在本地浏览器，换任意 Google 账号均可复用</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="saveIndicator" class="save-indicator">就绪</span>
+        <button id="btnSaveAll" class="btn primary">保存全部更改</button>
+      </div>
+    </header>
+
+    <!-- 1. 个人信息与偏好 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. 个人信息与偏好</h2>
+      </div>
+      <p class="hint">
+        建议每行写一条（如称呼、职业、语言偏好、常用技术栈等）。如果旧账号还能登录，可以先打开旧账号
+        <code>gemini.google.com</code> 的「设置 → 保存的信息 / 个人上下文」页面，把原有条目手动复制到这里。
+      </p>
+      <textarea
+        id="profileInput"
+        rows="7"
+        placeholder="例如：&#10;叫我阿明即可，始终用简体中文回答&#10;我是 Windows 前端开发，常用 TypeScript 和 React&#10;回答问题先讲核心思路，再给代码"
+      ></textarea>
+    </section>
+
+    <!-- 2. 项目资料 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. 项目资料</h2>
+        <button id="btnAddProject" class="btn">+ 新增项目</button>
+      </div>
+      <p class="hint">开启状态的项目会被自动纳入注入提示词和导出的 memory.md。</p>
+      <div id="projectsList" class="stack"></div>
+    </section>
+
+    <!-- 3. 对话摘要 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>3. 对话摘要</h2>
+        <button id="btnAddSummary" class="btn">+ 新增摘要</button>
+      </div>
+      <p class="hint">可手动添加，或在 Gemini 网页悬浮菜单中点击「让 Gemini 总结本对话」后保存。</p>
+      <div id="summariesList" class="stack"></div>
+    </section>
+
+    <!-- 4. 历史对话（Takeout 导入与搜索） -->
+    <section class="card">
+      <div class="card-head">
+        <h2>4. 历史对话（Takeout 导入 / 网页抓取）</h2>
+        <div class="row-gap">
+          <label class="btn file-btn">
+            导入 Takeout（JSON / HTML）
+            <input type="file" id="takeoutFileInput" accept=".json,.html,.htm" hidden />
+          </label>
+        </div>
+      </div>
+      <p class="hint" id="importSummaryText">
+        支持导入 Google Takeout 导出的「我的活动 → Gemini Apps」JSON（推荐）或 HTML 文件。勾选「注入时附带」的记录会一起带给新账号。
+      </p>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="historySearchInput"
+          placeholder="搜索提问或回答关键字..."
+        />
+        <span id="historyCountLabel" class="muted">共 0 条</span>
+      </div>
+
+      <div id="historyList" class="stack"></div>
+
+      <div class="pagination" id="historyPagination">
+        <button id="btnPrevPage" class="btn">上一页</button>
+        <span id="pageInfo" class="muted">第 1 / 1 页</span>
+        <button id="btnNextPage" class="btn">下一页</button>
+      </div>
+    </section>
+
+    <!-- 5. 注入设置与备份 -->
+    <section class="card grid-2">
+      <div>
+        <h2>5. 注入设置</h2>
+        <div class="form-row">
+          <label for="charBudgetInput">提示词最大字符数（charBudget）</label>
+          <input type="number" id="charBudgetInput" min="500" max="200000" step="500" />
+        </div>
+        <div class="form-row">
+          <label for="recentSummariesInput">附带最近摘要条数（recentSummaries）</label>
+          <input type="number" id="recentSummariesInput" min="0" max="100" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoInjectInput" />
+          <span>打开新对话时自动填入记忆（仅填入不自动发送）</span>
+        </label>
+      </div>
+
+      <div>
+        <h2>6. 数据备份与恢复</h2>
+        <p class="hint">建议定期导出 JSON 备份，换电脑或重装浏览器时可一键恢复全部记忆。</p>
+        <div class="row-gap">
+          <button id="btnExportJson" class="btn">导出全部备份（JSON）</button>
+          <label class="btn file-btn">
+            从 JSON 备份恢复
+            <input type="file" id="backupImportInput" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 提示词实时预览 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>7. 注入提示词实时预览</h2>
+        <span id="previewCount" class="muted">0 字</span>
+      </div>
+      <textarea id="previewOutput" rows="10" readonly></textarea>
+    </section>
+  </div>
+
+  <script src="lib/memory-core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
