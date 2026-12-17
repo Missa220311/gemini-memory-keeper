@@ -29,7 +29,9 @@ flowchart LR
 
 ### 第 1 步：下载并解压
 
-1. 点击本页面右上角绿色的 **`<> Code`** → **`Download ZIP`**。
+1. **下载压缩包**（任选一种）：
+   - **推荐（最简单）**：点击本页面右侧的 **Releases**（或直接打开 [Releases 下载页](https://github.com/Missa220311/gemini-memory-keeper/releases/latest)），下载里面的 **`gemini-memory-keeper-extension-v1.0.0.zip`**（若后续有新版请选版本号最高的那个）。这个包里只有插件文件，更清爽。
+   - **备用（需要同步脚本或完整源码）**：点击本页面右上角绿色的 **`<> Code`** → **`Download ZIP`**。
 2. 把下载的压缩包解压到一个**以后不会删掉或移动**的文件夹（例如 `D:\Tools\gemini-memory-keeper`）。
    > ⚠️ 解压后不要删掉或乱移这个文件夹，否则重启浏览器后插件会失效。
 
